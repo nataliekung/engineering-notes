@@ -41,4 +41,4 @@ The proposal pins its line references to a specific commit and lists the uncondi
 
 ## Status
 
-All three PRs are green on CI and rebased on current `master`; the proposal has one comment. None has had a maintainer review yet.
+As of 2026-11-02 all three PRs are open and the proposal has one comment. Another contributor verified #5132 and #5143 on a live k3s cluster; none has had a maintainer review yet.

@@ -1,6 +1,6 @@
 # RFC: fail fast when a GRPO run has no learning signal
 
-verl RFC #7405, opened 2026-08-14, open with no maintainer response as of 2026-10-07.
+verl RFC #7405, opened 2026-08-14, open with no maintainer response as of 2026-11-02.
 
 ## The failure
 

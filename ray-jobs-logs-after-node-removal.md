@@ -23,4 +23,4 @@ The PR implements the 503 variant:
 
 ## Status
 
-Approved by two reviewers on 2026-08-13 and 2026-08-14. Not merged as of 2026-10-07; two review threads remain, one of them a question about which exceptions to catch, where I offered `except (KeyError, ValueError)`.
+Approved by three reviewers (2026-08-13, 2026-08-14 and 2026-10-22). The third review asked for a narrower catch, so the call to the driver agent now catches only `aiohttp.ClientConnectionError` and `asyncio.TimeoutError`. Rebased on master on 2026-10-30 after an OpenAPI change touched the same files; CI is green. Not merged as of 2026-11-02.

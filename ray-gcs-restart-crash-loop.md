@@ -48,8 +48,8 @@ Two gtest cases in `gcs_actor_manager_test.cc`:
 - `TestInitializeMarksDeadWhenOwnerJobDeadAndReloads`: an actor whose owning job is dead but whose spec still exists. `Initialize()` marks it DEAD, persists that, deletes the spec. A second `GcsActorManager` built from the persisted state starts, reports the actor DEAD, and does not re-register it.
 - `TestInitializeIsolatesActorWithMissingTaskSpec`: a non-DEAD row with no spec does not abort `Initialize()` and ends up DEAD.
 
-## What I took from it
+## Write order between the two tables
 
-When two persisted tables have to agree, the write order is part of the contract. Write the tombstone first, then delete what it refers to. And when a crash only shows up after a restart, the log line is pointing at the reader, not at the writer that broke the invariant.
+When two persisted tables have to agree, the write order is part of the contract: write the tombstone first, then delete what it refers to. A crash that only shows up after a restart points at the reader of the inconsistent state, not at the writer that created it.
 
-The fix is on Ray master and not in a tagged release as of ray-2.59.0.
+The fix is on Ray master. As of 2026-11-02 it is not in a tagged release; the release notes of ray-2.59.0 and of the 2.58.1 and 2.57.1 patch releases do not list it.

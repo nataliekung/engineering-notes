@@ -1,6 +1,6 @@
 # Five verl fixes
 
-All five are open pull requests against verl as of 2026-10-07, rebased on current `main` and mergeable. Each came out of running RL training on a shared Ray cluster, where a hang or a silent misplacement costs GPU hours. Each has a CPU-only test so the behavior is checkable without a GPU.
+All five are open pull requests against verl as of 2026-11-02, rebased on `main` and mergeable, waiting on maintainer review. Each came out of running RL training on a shared Ray cluster, where a hang or a silent misplacement costs GPU hours. Each has a CPU-only test so the behavior is checkable without a GPU.
 
 ## 1. nsys profiling never finalized its report in continuous mode (#7330)
 

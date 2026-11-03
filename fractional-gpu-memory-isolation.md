@@ -42,7 +42,7 @@ With the CUDA MPS control daemon running and `CUDA_MPS_PINNED_DEVICE_MEM_LIMIT` 
 
 MPS enforces at the driver level, so it bounds every allocation path. It also lets small kernels from two processes overlap instead of time-slicing between two CUDA contexts, which is the other reason to use it for co-located small models. I did not record timing numbers for that part, so I am not claiming a figure.
 
-## What to take from it
+## When the fraction is enough
 
 - The torch fraction is enough when every co-located process is a PyTorch model that allocates only through torch. It protects well-behaved neighbors from each other.
 - It is not an isolation boundary. For a mix of workloads, use MPS with a pinned memory limit, or separate devices, or MIG where the hardware supports it.
