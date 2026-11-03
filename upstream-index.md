@@ -40,9 +40,12 @@ Status as of 2026-10-07. "Open" means rebased on the current default branch and 
 
 | item | type | status |
 |---|---|---|
-| [Ascend/TransferQueue#206](https://github.com/Ascend/TransferQueue/pull/206) `TQ_RAY_NAMESPACE` to keep concurrent jobs' controllers apart | PR, with tests | open |
-| [verl#8445](https://github.com/verl-project/verl/pull/8445) Correct the legacy trainer deprecation message | PR | open |
-| [verl#8446](https://github.com/verl-project/verl/pull/8446) Install a transformers version vLLM 0.24.0 accepts in `Dockerfile.stable.vllm` | PR | open |
+| [Ascend/TransferQueue#206](https://github.com/Ascend/TransferQueue/pull/206) `TQ_RAY_NAMESPACE` to keep concurrent jobs' controllers apart | PR | merged 2026-10-30 |
+| [Ascend/TransferQueue#207](https://github.com/Ascend/TransferQueue/issues/207) Make the CPU reservation of the controller and storage units configurable | issue with a local measurement | open |
+| [pytorch#202681](https://github.com/pytorch/pytorch/issues/202681) `as_nested_tensor` picks the ragged dim from the data; equal-length inputs get dim 1 | issue with CPU repro | open |
+| [pytorch#197765](https://github.com/pytorch/pytorch/issues/197765#issuecomment-6511966004) A pip-only CUDA 13 tree as `CUDA_HOME` for extension builds | comment | open thread |
+| [verl#8445](https://github.com/verl-project/verl/pull/8445) Correct the legacy trainer deprecation message | PR | closed |
+| [verl#8446](https://github.com/verl-project/verl/pull/8446) Install a transformers version vLLM 0.24.0 accepts in `Dockerfile.stable.vllm` | PR | closed |
 | [verl#8447](https://github.com/verl-project/verl/issues/8447) `setup.py` extras dropped by `pyproject.toml`; docs still use `.[trtllm]` | issue | open |
 | [verl#7899](https://github.com/verl-project/verl/issues/7899#issuecomment-6504217618) TransferQueue write sites of the equal-length mRoPE layout | comment with a run of the packing function | open thread |
 | [flashinfer#3634](https://github.com/flashinfer-ai/flashinfer/issues/3634#issuecomment-6504298371) Unset `MAX_JOBS` JIT build in a memory-limited container | comment | open thread |
