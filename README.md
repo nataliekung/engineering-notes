@@ -14,6 +14,8 @@ Measured results and upstream work on inference runtimes and Ray infrastructure.
 | [verl-fixes.md](verl-fixes.md) | Five verl fixes: nsys capture range, loop worker placement, a config constructor crash, weight-transfer receiver failures, unschedulable rollout servers |
 | [verl-no-learning-signal-detector.md](verl-no-learning-signal-detector.md) | RFC: fail fast when a GRPO run has zero advantage variance for the whole run |
 | [nested-tensor-jagged-dim-equal-length.md](nested-tensor-jagged-dim-equal-length.md) | Why `torch.nested.as_nested_tensor` makes the 4-wide component axis ragged when every sample has the same length, and where that reaches verl and TransferQueue |
+| [transferqueue-two-jobs-one-queue.md](transferqueue-two-jobs-one-queue.md) | Two jobs on one Ray cluster shared one TransferQueue controller through a fixed named-actor namespace; a two-process reproduction and the merged fix |
+| [build-parallelism-in-containers.md](build-parallelism-in-containers.md) | What ninja, torch, FlashInfer, vLLM and flash-attn read to pick build parallelism, and why a container's limits are mostly ignored |
 | [upstream-index.md](upstream-index.md) | Every upstream PR, issue and RFC with its current status |
 
 Related: [inference-runtime-lab](https://github.com/nataliekung/inference-runtime-lab), a small engine with paged KV accounting and continuous batching, with its own benchmark reports.
