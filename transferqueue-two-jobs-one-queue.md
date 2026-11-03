@@ -38,6 +38,8 @@ The tutorial and demo sites were not in the first version of the PR. An automate
 
 Any library that creates named actors in a namespace it chooses itself has the same property. The cheap test is the one above: run two copies of a small job against one cluster with different data, and check that neither sees the other's state and that stopping one leaves the other running. It needs two processes, not a large cluster.
 
+I turned that check into a small tool, [ray-isolation-check](https://github.com/nataliekung/ray-isolation-check): it runs a job command twice against one cluster and reports named actors that only one of the two runs created. On TransferQueue's default it reports the shared controller; with a per-run `TQ_RAY_NAMESPACE` it reports nothing.
+
 ## Not covered
 
 The reproduction uses the driver process only. Whether `TQ_RAY_NAMESPACE` reaches every actor a training framework creates depends on how that framework passes environment variables to its workers; I did not test that inside verl.
