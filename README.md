@@ -17,6 +17,7 @@ Measured results and upstream work on inference runtimes and Ray infrastructure.
 | [rl-job-placement-and-weight-transfer.md](rl-job-placement-and-weight-transfer.md) | Keeping an RL job's helper actors on its own nodes with a job-scoped Ray resource, and bounding weight-transfer waits; a local placement reproduction in `repro/` |
 | [transferqueue-two-jobs-one-queue.md](transferqueue-two-jobs-one-queue.md) | Two jobs on one Ray cluster shared one TransferQueue controller through a fixed named-actor namespace; a two-process reproduction and the merged fix |
 | [build-parallelism-in-containers.md](build-parallelism-in-containers.md) | What ninja, torch, FlashInfer, vLLM and flash-attn read to pick build parallelism, and why a container's limits are mostly ignored |
+| [shared-ray-cluster-guardrails.md](shared-ray-cluster-guardrails.md) | Four checks for a shared Ray cluster: task event memory bounded by bytes (20 KB of runtime_env cost 36 KB of GCS memory per task in a local run), worker group removal rejected in the CRD, orphaned Pods reported, Kueue quota held until the RayCluster is gone |
 | [upstream-index.md](upstream-index.md) | Every upstream PR, issue and RFC with its current status |
 
 Related: [inference-runtime-lab](https://github.com/nataliekung/inference-runtime-lab), a small engine with paged KV accounting and continuous batching, with its own benchmark reports.
