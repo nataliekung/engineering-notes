@@ -1,6 +1,6 @@
 # A dangling actor row that crash-loops Ray GCS on restart
 
-Ray's Global Control Store (GCS) runs on the head node and holds cluster-level state: jobs, actors, placement groups, nodes. With GCS fault tolerance enabled, that state is persisted to an external Redis and replayed when the GCS starts. I hit a bug in that replay path that took a shared cluster down on every restart. The fix is merged into Ray master as ray-project/ray#66073.
+Ray's Global Control Store (GCS) runs on the head node and holds cluster-level state: jobs, actors, placement groups, nodes. With GCS fault tolerance enabled, that state is persisted to an external Redis and replayed when the GCS starts. I hit a bug in that replay path that took a shared cluster down on every restart. The fix is ray-project/ray#66073, merged on 2026-09-23 and released in Ray 2.60.0.
 
 ## Symptom
 
@@ -52,4 +52,4 @@ Two gtest cases in `gcs_actor_manager_test.cc`:
 
 When two persisted tables have to agree, the write order is part of the contract: write the tombstone first, then delete what it refers to. A crash that only shows up after a restart points at the reader of the inconsistent state, not at the writer that created it.
 
-The fix is on Ray master. As of 2026-11-02 it is not in a tagged release; the release notes of ray-2.59.0 and of the 2.58.1 and 2.57.1 patch releases do not list it.
+The fix shipped in Ray 2.60.0 (2026-11-04); 2.60.1 has it as well.

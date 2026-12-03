@@ -6,7 +6,7 @@ Status as of 2026-11-02. "Open" means rebased on the current default branch and 
 
 | item | type | opened | status |
 |---|---|---|---|
-| [#66073](https://github.com/ray-project/ray/pull/66073) Do not FATAL when an actor is missing its task spec on GCS init | PR, C++ core (GCS) | 2026-09 | merged 2026-09-23 into master; not in ray-2.59.0 |
+| [#66073](https://github.com/ray-project/ray/pull/66073) Do not FATAL when an actor is missing its task spec on GCS init | PR, C++ core (GCS) | 2026-09 | merged 2026-09-23; released in ray-2.60.0 (2026-11-04) |
 | [#65405](https://github.com/ray-project/ray/pull/65405) Return structured 503 when job logs are unavailable | PR, dashboard jobs | 2026-08-12 | open, approved by three reviewers, rebased on master 2026-10-30 |
 | [#65402](https://github.com/ray-project/ray/issues/65402) Logs endpoint returns 500 after a completed job's worker node is removed | issue with two-node repro | 2026-08-11 | open |
 
