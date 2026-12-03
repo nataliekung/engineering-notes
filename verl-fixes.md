@@ -10,7 +10,7 @@ The fix passes `profiler_discrete` from the trainer config into the worker group
 
 ## 2. Agent-loop and reward-loop workers landed on the wrong nodes (#7343)
 
-verl's agent-loop and reward-loop managers placed their lightweight workers round-robin over every alive node returned by `ray.nodes()`, with a soft node affinity. On a shared or heterogeneous Ray cluster that list includes nodes that belong to other jobs and do not run this job's runtime image. A worker placed there fails on import with `ModuleNotFoundError`. A soft affinity also falls back to a foreign node whenever the targeted node is momentarily full.
+verl's agent-loop and reward-loop managers placed their lightweight workers round-robin over every alive node returned by `ray.nodes()`, with a soft node affinity. On a shared or heterogeneous Ray cluster that list includes nodes that belong to other jobs and do not run this job's runtime image. A worker placed there fails on import with `ModuleNotFoundError`. A soft affinity also moves a worker to any node, foreign ones included, when the targeted node is gone or infeasible, for example after a scale-down.
 
 The change adds an optional environment variable, `VERL_LOOP_WORKER_NODE_RESOURCE`, naming a Ray custom resource that only this job's nodes advertise. When set:
 
