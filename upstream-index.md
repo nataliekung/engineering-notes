@@ -65,6 +65,12 @@ The AWS team stages Neuron changes in a fork's `neuron-staging` branch and upstr
 | [#57625](https://github.com/vllm-project/vllm/pull/57625#issuecomment-7725282695) Cap default build parallelism by available memory in `setup.py` (another contributor's PR) | comment: the cap reads host `sysconf` and `sched_getaffinity`, so a build in a container still sees every host core and the host's free memory; a runner measurement of the gap, and an offer to apply the cgroup cap from flash-attention#3112 | 2026-12-15 | PR open; no reply yet |
 | [RFC #37003](https://github.com/vllm-project/vllm/issues/37003) Context-Aware KV-Cache Retention API | comment offering a block-level retention prototype (`retention_deadline_ns`, `retain()`, `popleft_evictable()`) as a draft PR | 2026-10-07 | no PR from me; another contributor's [#38514](https://github.com/vllm-project/vllm/pull/38514) implements the RFC's `kv.retain` and is open |
 
+## SGLang
+
+| item | type | date | status |
+|---|---|---|---|
+| [#58360](https://github.com/sgl-project/sglang/pull/58360) Fail closed after an online weight load fails part-way, part 1 of [#56830](https://github.com/sgl-project/sglang/issues/56830) | PR, draft (weight updater, scheduler session) | 2026-12-15 | open, draft; no human review yet |
+
 ## Added 2026-10-29
 
 | item | type | status |
