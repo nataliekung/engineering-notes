@@ -37,7 +37,7 @@ The repository moved from `ray-project/kuberay` to `kuberay-project/kuberay`; ol
 | [#8156](https://github.com/verl-project/verl/pull/8156) Create `BaseTool` instances once per trajectory and release them when it ends | PR, tool rollout | 2026-10-08 | open, no human review |
 | [#8340](https://github.com/verl-project/verl/pull/8340) Size TransferQueue storage units from `trainer.nnodes` | PR, trainer config | 2026-10-22 | open, one comment from another contributor, no review |
 | [#9010](https://github.com/verl-project/verl/issues/9010) A standalone teacher is idle about 90% of the step in v1 sync on-policy distillation; why was colocate mode removed? | issue with step-phase timings and an offer to add an opt-in colocate mode | 2026-12-03 | open, no replies |
-| [#9260](https://github.com/verl-project/verl/issues/9260) Unbounded waits in NCCL/HCCL/delta/NIXL weight sync: one side's failure hangs the other | issue with code references and a proposal (progress-based deadline, sender abort, bounded collective wait), offering a PR for the NCCL engine first | 2026-12-15 | open, no replies |
+| [#9260](https://github.com/verl-project/verl/issues/9260) Unbounded waits in NCCL/HCCL/delta/NIXL weight sync: one side's failure hangs the other | issue with code references and a proposal (progress-based deadline, sender abort, bounded collective wait), offering a PR for the NCCL engine first | 2026-12-15 | open, no replies; NCCL part filed as draft PR [#9265](https://github.com/verl-project/verl/pull/9265) (2026-12-15) |
 
 ## verl hardware plugin (Neuron)
 
