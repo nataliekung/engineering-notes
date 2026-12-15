@@ -28,6 +28,8 @@ The worst case is a JIT build that starts at runtime, not at image build time. v
 
 For flash-attn I opened [flash-attention#3112](https://github.com/Dao-AILab/flash-attention/pull/3112): the automatic `MAX_JOBS` takes the cgroup v2 or v1 CPU quota and memory limit into account, and nothing changes without cgroup files. Against fake cgroup trees, a pod with a 16-CPU quota and a 33 GiB limit on a 192-CPU host with 1.4 TiB free goes from `MAX_JOBS=70` to `MAX_JOBS=1` with `NVCC_THREADS=4`.
 
+vLLM has an open PR, [vllm#57625](https://github.com/vllm-project/vllm/pull/57625), that caps its default build parallelism by available memory. It reads `sysconf` and `os.sched_getaffinity(0)`, which describe the host, so unless the container pins CPUs, a build inside it sizes itself from every host core and the host's free memory. In [a comment there](https://github.com/vllm-project/vllm/pull/57625#issuecomment-7725282695) I measured the gap on a 4-CPU runner, in a container started with `--cpus=2 --memory=4g`: `os.cpu_count()` and psutil report 4 CPUs and 14.6 GiB, the cgroup files 2 CPUs and 4.0 GiB. I suggested applying the same cgroup cap there.
+
 ## What to do today
 
 - Set `MAX_JOBS` (and `NVCC_THREADS` where the build reads it) explicitly in every image and every runtime environment that may compile, including the serving container, not only the build stage.
