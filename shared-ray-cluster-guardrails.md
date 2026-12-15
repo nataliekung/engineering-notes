@@ -24,7 +24,7 @@ Two runs of each row differed by less than 3%. A 20 KB configuration costs about
 
 **Problem.** Deleting an entry from `RayCluster.spec.workerGroupSpecs` on a running cluster leaves that group's Pods running with nothing managing them. The operator only lists Pods for groups still in the spec, so the removed group's Pods are never scaled or deleted, and the head autoscaler crash-loops ([kuberay#1739](https://github.com/kuberay-project/kuberay/issues/1739)). A default Helm install does not enable the admission webhook, so nothing rejected the edit.
 
-**Mechanism.** [kuberay#5132](https://github.com/ray-project/kuberay/pull/5132) adds a CEL transition rule to the RayCluster CRD that rejects removing a worker group. Adding groups, editing them in place and reordering them are still allowed, and removal through a RayService template is still allowed, because a RayService replaces the cluster instead of editing it. A CRD rule runs in the API server, so it protects default installs without a webhook. The longer note on all four KubeRay changes around worker group removal is [kuberay-worker-group-removal.md](kuberay-worker-group-removal.md).
+**Mechanism.** [kuberay#5132](https://github.com/kuberay-project/kuberay/pull/5132) adds a CEL transition rule to the RayCluster CRD that rejects removing a worker group. Adding groups, editing them in place and reordering them are still allowed, and removal through a RayService template is still allowed, because a RayService replaces the cluster instead of editing it. A CRD rule runs in the API server, so it protects default installs without a webhook. The longer note on all four KubeRay changes around worker group removal is [kuberay-worker-group-removal.md](kuberay-worker-group-removal.md).
 
 **Numbers.** The rule was only installable with two bounds: `workerGroupSpecs` limited to 100 items and `groupName` to 63 characters. Without them the API server's cost estimate for the rule exceeds its per-expression limit and the CRD fails to install. envtest on Kubernetes 1.29 covers add, modify, reorder, a rejected removal, and an allowed removal through RayService. Open since 2026-08-12.
 
@@ -32,7 +32,7 @@ Two runs of each row differed by less than 3%. A 20 KB configuration costs about
 
 **Problem.** Rejecting new removals does nothing for clusters that already have orphaned Pods. They hold nodes and GPUs and appear nowhere in the RayCluster status.
 
-**Mechanism.** [kuberay#5143](https://github.com/ray-project/kuberay/pull/5143) makes the status calculation find Pods whose `ray.io/group` label no longer matches a group in the spec, and report them as an `OrphanedWorkerGroup` condition with the group names and Pod count, plus one warning event per transition into that state. It never deletes or changes the Pods. The condition clears when the group is restored or the Pods are gone.
+**Mechanism.** [kuberay#5143](https://github.com/kuberay-project/kuberay/pull/5143) makes the status calculation find Pods whose `ray.io/group` label no longer matches a group in the spec, and report them as an `OrphanedWorkerGroup` condition with the group names and Pod count, plus one warning event per transition into that state. It never deletes or changes the Pods. The condition clears when the group is restored or the Pods are gone.
 
 **Numbers.** 215 lines added, two unit tests, behind the existing `RayClusterStatusConditions` feature gate. Another contributor verified it on a live k3s cluster with seven cases. Open since 2026-08-13.
 
